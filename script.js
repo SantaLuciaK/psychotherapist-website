@@ -80,8 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  const sectionObserver = new IntersectionObserver(observerCallback, observerOptions);
-  sections.forEach(section => sectionObserver.observe(section));
+  if (document.getElementById('home')) {
+    const sectionObserver = new IntersectionObserver(observerCallback, observerOptions);
+    sections.forEach(section => sectionObserver.observe(section));
+  }
 
   // ==========================================================================
   // DYNAMIC FORMAT SELECTOR
@@ -271,4 +273,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const revealObserver = new IntersectionObserver(revealObserverCallback, revealObserverOptions);
   revealElements.forEach(el => revealObserver.observe(el));
+
+  // ==========================================================================
+  // ARTICLES FILTER LOGIC
+  // ==========================================================================
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const articleCards = document.querySelectorAll('.article-card');
+
+  if (filterButtons.length > 0 && articleCards.length > 0) {
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(button => button.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        articleCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
 });
