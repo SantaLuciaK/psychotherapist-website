@@ -4,26 +4,8 @@
    GROUPS PAGE UNIQUE STYLING
    ========================================================================== */
 
-.groups-hero {
-  padding: 8rem 0 4rem 0;
-  background-color: var(--bg-secondary);
-  text-align: center;
-}
-
-.groups-hero .section-title {
-  margin-bottom: 1.5rem;
-}
-
-.groups-hero .section-desc {
-  max-width: 700px;
-  margin: 0 auto;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
 .groups-section {
-  padding: 5rem 0;
+  padding: 9rem 0 6rem 0;
   background-color: var(--bg-primary);
 }
 
@@ -343,9 +325,19 @@
   color: var(--accent);
 }
 
-.sidebar-cta-btn {
+.group-actions-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.group-actions-block .btn {
+  display: flex;
   width: 100%;
+  justify-content: center;
   text-align: center;
+  box-sizing: border-box;
 }
 
 /* ==========================================================================
@@ -466,5 +458,184 @@
   
   .leader-card {
     padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   MODAL WINDOW FOR REGISTRATION FORM
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(26, 24, 22, 0.6); /* Muted dark backdrop */
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 1.5rem;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-window {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 3.5rem 3rem;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.open .modal-window {
+  transform: translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  color: var(--text-main);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.modal-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.form-input {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  transition: var(--transition-fast);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  background-color: var(--white);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.read-only-input {
+  background-color: var(--bg-secondary);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.required {
+  color: var(--accent);
+  margin-left: 0.15rem;
+}
+
+.checkbox-group {
+  margin-bottom: 2rem;
+}
+
+.checkbox-group.has-error .error-message {
+  display: block;
+}
+
+.checkbox-group.has-error .checkbox-custom {
+  border-color: var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.modal-actions .btn {
+  padding: 0.85rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Success State Styles */
+.modal-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.success-icon-wrapper {
+  font-size: 4.5rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.modal-success-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 450px;
+}
+
+.modal-success-close-btn {
+  min-width: 150px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .modal-window {
+    padding: 2.5rem 1.5rem;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 }

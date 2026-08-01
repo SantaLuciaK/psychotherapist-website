@@ -46,7 +46,18 @@
         "description": "Практикующий психолог, гештальт-терапевт, семейный терапевт. Более 10 лет опыта клинической и психологической практики."
       }
     ],
-    "registrationUrl": "https://t.me/SantaluciaK"
+    "actions": {
+      "registration": {
+        "enabled": true,
+        "label": "Записаться",
+        "url": ""
+      },
+      "question": {
+        "enabled": true,
+        "label": "Задать вопрос",
+        "url": "https://t.me/SantaluciaK"
+      }
+    }
   },
   {
     "id": "longterm-gestalt-group",
@@ -95,6 +106,17 @@
         "description": "Практикующий психолог, гештальт-терапевт, семейный терапевт. Более 10 лет опыта клинической и психологической практики."
       }
     ],
-    "registrationUrl": "https://t.me/SantaluciaK"
+    "actions": {
+      "registration": {
+        "enabled": true,
+        "label": "Записаться",
+        "url": ""
+      },
+      "question": {
+        "enabled": true,
+        "label": "Задать вопрос",
+        "url": "https://t.me/SantaluciaK"
+      }
+    }
   }
 ]

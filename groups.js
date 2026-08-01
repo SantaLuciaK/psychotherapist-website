@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const groupsList = document.getElementById('groups-list');
   const loadingElement = document.getElementById('groups-loading');
+  let loadedGroups = [];
 
   if (!groupsList) return;
 
@@ -74,6 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return (a.order || 0) - (b.order || 0);
       });
 
+      // Save groups data
+      loadedGroups = groups;
+
       // Render cards
       groups.forEach(group => {
         const card = createGroupCard(group);
@@ -82,6 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Attach Expand/Collapse triggers
       initExpandToggles();
+
+      // Initialize registration form modal handlers
+      initModalHandlers();
     })
     .catch(error => {
       console.error('Error loading groups:', error);
@@ -164,11 +171,55 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // CTA Button
+    // CTA Button & Question Link using actions schema
     const isClosed = group.registration === 'closed' || group.status === 'finished';
-    const ctaText = isClosed ? 'Набор закрыт' : 'Записаться в группу';
-    const ctaClass = isClosed ? 'btn btn-secondary sidebar-cta-btn disabled' : 'btn btn-primary sidebar-cta-btn';
-    const ctaAttr = isClosed ? 'disabled onclick="return false;"' : `href="${group.registrationUrl}" target="_blank" rel="noopener noreferrer"`;
+    
+    // Read action config from JSON (fallback to standard values if not defined)
+    const regAction = (group.actions && group.actions.registration) || { enabled: !isClosed, label: 'Записаться', url: '' };
+    const qnAction = (group.actions && group.actions.question) || { enabled: true, label: 'Задать вопрос', url: 'https://t.me/SantaluciaK' };
+
+    let actionsHtml = '';
+
+    // Show registration button only if registration is open AND registration is enabled in json actions
+    const showReg = regAction.enabled && !isClosed;
+    const showQn = qnAction.enabled;
+
+    if (showReg || showQn) {
+      actionsHtml += `<div class="group-actions-block">`;
+      
+      if (showReg) {
+        let ctaAttr = '';
+        const regUrl = regAction.url || '';
+        const regLabel = regAction.label || 'Записаться';
+        
+        if (regUrl && regUrl.trim() !== '') {
+          // Real Google Form URL will be used here later
+          ctaAttr = `href="${regUrl}" target="_blank" rel="noopener noreferrer"`;
+        } else {
+          // Visually active dummy button when registration.url is empty
+          // This is where later the user will insert the Google Forms link
+          ctaAttr = `href="#" onclick="event.preventDefault();"`;
+        }
+        actionsHtml += `
+                  <!-- Кнопка «Записаться»: в будущем здесь будет использоваться actions.registration.url (ссылка на Google Form) -->
+                  <a ${ctaAttr} data-group-id="${group.id}" class="btn btn-primary sidebar-cta-btn">${regLabel}</a>
+        `;
+      }
+      
+      if (showQn) {
+        const qnUrl = qnAction.url && qnAction.url.trim() !== '' 
+          ? qnAction.url 
+          : 'https://t.me/SantaluciaK';
+        const qnLabel = qnAction.label || 'Задать вопрос';
+        
+        actionsHtml += `
+                  <!-- Кнопка «Задать вопрос»: использует actions.question.url (ссылка на Telegram) -->
+                  <a href="${qnUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline sidebar-question-btn">${qnLabel}</a>
+        `;
+      }
+      
+      actionsHtml += `</div>`;
+    }
 
     // Collapsed and Expanded template structure
     cardEl.innerHTML = `
@@ -282,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ${spotsAlertHtml}
 
-                <a ${ctaAttr} class="${ctaClass}">${ctaText}</a>
+                ${actionsHtml}
               </div>
 
             </div>
@@ -340,6 +391,186 @@ document.addEventListener('DOMContentLoaded', () => {
           toggleOpen();
         }
       });
+    });
+  }
+
+  // Modal Handlers
+  function initModalHandlers() {
+    const modal = document.getElementById('application-modal');
+    const closeBtn = document.getElementById('modal-close');
+    const cancelBtn = document.getElementById('app-cancel-btn');
+    const okBtn = document.getElementById('modal-success-ok-btn');
+    const form = document.getElementById('group-application-form');
+    
+    if (!modal || !form) return;
+
+    // Open Modal when clicking "Записаться"
+    // Since cards are created dynamically, we can use event delegation on #groups-list!
+    groupsList.addEventListener('click', (e) => {
+      const registerBtn = e.target.closest('.sidebar-cta-btn');
+      if (registerBtn && !registerBtn.classList.contains('disabled')) {
+        e.preventDefault();
+        
+        // Reset states and fields first
+        form.reset();
+        clearAllErrors();
+        
+        // Find group by id from loadedGroups array
+        const groupId = registerBtn.getAttribute('data-group-id');
+        const groupObj = loadedGroups.find(g => g.id === groupId);
+        const title = groupObj ? groupObj.title : 'Неизвестная группа';
+        
+        // Populate group name field
+        document.getElementById('selectedGroup').value = title;
+        
+        document.getElementById('modal-form-content').classList.remove('hidden');
+        document.getElementById('modal-success-content').classList.add('hidden');
+        
+        // Open modal
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling background
+      }
+    });
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      // Reset selected group field to avoid caching old values
+      document.getElementById('selectedGroup').value = '';
+    };
+
+    // Close listeners
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    okBtn.addEventListener('click', closeModal);
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    // Form inputs real-time validation helpers
+    const fields = {
+      name: {
+        input: document.getElementById('app-name'),
+        group: document.getElementById('app-name').parentElement,
+        validate: (val) => val.trim().length >= 2
+      },
+      email: {
+        input: document.getElementById('app-email'),
+        group: document.getElementById('app-email').parentElement,
+        validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+      },
+      agreement: {
+        input: document.getElementById('app-agreement'),
+        group: document.getElementById('app-agreement').closest('.checkbox-group'),
+        validate: (val, input) => input.checked
+      }
+    };
+
+    const validateField = (name) => {
+      const field = fields[name];
+      const isValid = field.validate(field.input.value, field.input);
+      if (isValid) {
+        field.group.classList.remove('has-error');
+      } else {
+        field.group.classList.add('has-error');
+      }
+      return isValid;
+    };
+
+    const clearAllErrors = () => {
+      Object.keys(fields).forEach(key => {
+        fields[key].group.classList.remove('has-error');
+      });
+    };
+
+    // Attach validation listeners
+    Object.keys(fields).forEach(key => {
+      const field = fields[key];
+      const eventType = field.input.type === 'checkbox' ? 'change' : 'input';
+      field.input.addEventListener(eventType, () => validateField(key));
+    });
+
+    // Form submit handler
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      let isFormValid = true;
+      Object.keys(fields).forEach(key => {
+        if (!validateField(key)) {
+          isFormValid = false;
+        }
+      });
+
+      if (!isFormValid) {
+        const firstError = modal.querySelector('.has-error input');
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      // Submission values
+      const submitBtn = document.getElementById('app-submit-btn');
+      const btnText = submitBtn.querySelector('.btn-text');
+      const btnSpinner = submitBtn.querySelector('.btn-spinner');
+
+      // Disable inputs and show loading state
+      submitBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+      
+      const inputs = form.querySelectorAll('input, textarea, button');
+      inputs.forEach(input => input.disabled = true);
+
+      const formData = {
+        group: document.getElementById('selectedGroup').value,
+        name: fields.name.input.value,
+        email: fields.email.input.value,
+        contact: document.getElementById('app-contact').value,
+        message: document.getElementById('app-message').value,
+        agreement: fields.agreement.input.checked
+      };
+
+      // Output payload to console for validation
+      console.log('Sending payload:', formData);
+
+      try {
+        const response = await fetch('/api/group-application', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          // Success
+          document.getElementById('modal-form-content').classList.add('hidden');
+          document.getElementById('modal-success-content').classList.remove('hidden');
+        } else {
+          alert('Ошибка при отправке заявки: ' + (result.error || 'Неизвестная ошибка'));
+        }
+      } catch (err) {
+        console.error('Submission error:', err);
+        alert('Не удалось подключиться к серверу. Пожалуйста, проверьте интернет-соединение.');
+      } finally {
+        // Re-enable and reset button loading states
+        submitBtn.disabled = false;
+        btnText.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
+        inputs.forEach(input => input.disabled = false);
+      }
     });
   }
 });
