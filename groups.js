@@ -401,6 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cancelBtn = document.getElementById('app-cancel-btn');
     const okBtn = document.getElementById('modal-success-ok-btn');
     const form = document.getElementById('group-application-form');
+    const errorAlert = document.getElementById('form-error-alert');
     
     if (!modal || !form) return;
 
@@ -414,6 +415,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset states and fields first
         form.reset();
         clearAllErrors();
+        if (errorAlert) {
+          errorAlert.classList.add('hidden');
+          errorAlert.textContent = '';
+        }
         
         // Find group by id from loadedGroups array
         const groupId = registerBtn.getAttribute('data-group-id');
@@ -439,6 +444,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = '';
       // Reset selected group field to avoid caching old values
       document.getElementById('selectedGroup').value = '';
+      if (errorAlert) {
+        errorAlert.classList.add('hidden');
+        errorAlert.textContent = '';
+      }
     };
 
     // Close listeners
@@ -523,9 +532,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const btnText = submitBtn.querySelector('.btn-text');
       const btnSpinner = submitBtn.querySelector('.btn-spinner');
 
+      // Clear previous error
+      if (errorAlert) {
+        errorAlert.classList.add('hidden');
+        errorAlert.textContent = '';
+      }
+
       // Disable inputs and show loading state
       submitBtn.disabled = true;
-      btnText.classList.add('hidden');
+      const originalBtnText = btnText.textContent;
+      btnText.textContent = 'Отправка...';
       btnSpinner.classList.remove('hidden');
       
       const inputs = form.querySelectorAll('input, textarea, button');
@@ -537,7 +553,8 @@ document.addEventListener('DOMContentLoaded', () => {
         email: fields.email.input.value,
         contact: document.getElementById('app-contact').value,
         message: document.getElementById('app-message').value,
-        agreement: fields.agreement.input.checked
+        consent: fields.agreement.input.checked,
+        website: document.getElementById('app-website').value
       };
 
       // Output payload to console for validation
@@ -554,20 +571,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const result = await response.json();
 
-        if (response.ok) {
+        if (response.ok && result.success) {
           // Success
           document.getElementById('modal-form-content').classList.add('hidden');
           document.getElementById('modal-success-content').classList.remove('hidden');
+          form.reset();
         } else {
-          alert('Ошибка при отправке заявки: ' + (result.error || 'Неизвестная ошибка'));
+          // Show user-friendly error message from server
+          if (errorAlert) {
+            errorAlert.textContent = result.message || 'Не удалось отправить заявку. Попробуйте ещё раз позже.';
+            errorAlert.classList.remove('hidden');
+          }
         }
       } catch (err) {
         console.error('Submission error:', err);
-        alert('Не удалось подключиться к серверу. Пожалуйста, проверьте интернет-соединение.');
+        if (errorAlert) {
+          errorAlert.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз позже.';
+          errorAlert.classList.remove('hidden');
+        }
       } finally {
         // Re-enable and reset button loading states
         submitBtn.disabled = false;
-        btnText.classList.remove('hidden');
+        btnText.textContent = originalBtnText;
         btnSpinner.classList.add('hidden');
         inputs.forEach(input => input.disabled = false);
       }

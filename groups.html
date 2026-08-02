@@ -144,6 +144,12 @@
             <label for="selectedGroup">Выбранная группа</label>
             <input type="text" id="selectedGroup" name="group" readonly class="form-input read-only-input">
           </div>
+
+          <!-- Honeypot field (hidden for spam prevention) -->
+          <div class="form-group honeypot-group" style="display: none !important;">
+            <label for="app-website">Website</label>
+            <input type="text" id="app-website" name="website" autocomplete="off" tabindex="-1">
+          </div>
           
           <div class="form-group">
             <label for="app-name">Имя <span class="required">*</span></label>
@@ -178,6 +184,8 @@
             <span class="error-message" id="error-app-agreement">Необходимо согласие для отправки заявки</span>
           </div>
           
+          <div id="form-error-alert" class="form-error-alert hidden"></div>
+
           <div class="modal-actions">
             <button type="submit" class="btn btn-primary" id="app-submit-btn">
               <span class="btn-text">Отправить заявку</span>
