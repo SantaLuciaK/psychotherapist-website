@@ -124,13 +124,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const leadersSummary = group.leaders.map(l => l.name).join(', ');
 
     // Target Audience items
-    const audienceListHtml = group.targetAudience.map(item => `<li>${item}</li>`).join('');
+    const audienceListHtml = group.targetAudience ? group.targetAudience.map(item => `<li>${item}</li>`).join('') : '';
 
     // Main Topics items
-    const topicsListHtml = group.topics.map(item => `<li>${item}</li>`).join('');
+    const topicsListHtml = group.topics ? group.topics.map(item => `<li>${item}</li>`).join('') : '';
 
     // Work Format items
     const workFormatListHtml = group.workFormat ? group.workFormat.map(item => `<li>${item}</li>`).join('') : '';
+
+    // Custom program items if present
+    let programHtml = '';
+    if (group.program) {
+      const programItemsHtml = group.program.map(item => `
+        <li style="display: flex; flex-direction: column; gap: 0.35rem;">
+          <span style="font-weight: 600; color: var(--text-main); font-size: 1rem;">
+            <span style="color: var(--accent); font-weight: 700; margin-right: 0.25rem;">${item.num}.</span> ${item.title}
+          </span>
+          <span style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); padding-left: 1.25rem; display: block;">
+            ${item.text}
+          </span>
+        </li>
+      `).join('');
+      
+      programHtml = `
+        <div class="details-block">
+          <h4 class="details-block-title"><i class="fa-solid fa-compass"></i> О чем мы будем говорить</h4>
+          <div class="details-text" style="margin-bottom: 1.5rem;">${group.description}</div>
+          <ol class="program-meetings-list" style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.5rem;">
+            ${programItemsHtml}
+          </ol>
+        </div>
+      `;
+    }
+
+    // Important Notice block if present
+    let noticeHtml = '';
+    if (group.importantNotice) {
+      const noticeParagraphsHtml = group.importantNotice.map((pText, idx, arr) => `
+        <p class="details-text" style="color: var(--text-main); font-size: 0.95rem; line-height: 1.6; ${idx < arr.length - 1 ? 'margin-bottom: 0.75rem;' : 'margin-bottom: 0;'}">
+          ${pText}
+        </p>
+      `).join('');
+      
+      noticeHtml = `
+        <div class="details-block important-block" style="background-color: var(--accent-light); padding: 1.5rem; border-left: 4px solid var(--accent); border-radius: var(--radius-sm); margin-top: 2rem;">
+          <h4 class="details-block-title" style="color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-circle-exclamation"></i> Важно
+          </h4>
+          ${noticeParagraphsHtml}
+        </div>
+      `;
+    }
 
     // Leaders cards HTML
     const leadersCardsHtml = group.leaders.map(leader => {
@@ -229,7 +273,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ${badgesHtml}
         </div>
         <h3 class="group-card-title">${group.title}</h3>
-        <p class="group-card-short-desc">${group.shortDescription}</p>
+        ${group.subtitle ? `<p class="group-card-subtitle" style="font-size: 1.1rem; font-weight: 500; color: var(--primary); margin-top: -0.5rem; margin-bottom: 1.25rem;">${group.subtitle}</p>` : ''}
+        <div class="group-card-short-desc">${group.shortDescription}</div>
         
         <div class="group-stats-summary">
           <div class="group-stat-item">
@@ -275,6 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
               
               <!-- Main detail fields -->
               <div class="details-main-content">
+                ${group.program ? programHtml : `
                 <div class="details-block">
                   <h4 class="details-block-title"><i class="fa-solid fa-circle-info"></i> Описание группы</h4>
                   <p class="details-text">${group.description}</p>
@@ -302,6 +348,9 @@ document.addEventListener('DOMContentLoaded', () => {
                   </ul>
                 </div>
                 ` : ''}
+                `}
+                
+                ${noticeHtml}
               </div>
 
               <!-- Sidebar org information -->
