@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kuryazova.de/sitemap.xml
+Sitemap: https://www.kuryazova.de/sitemap.xml
