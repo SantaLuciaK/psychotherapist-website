@@ -1,0 +1,11 @@
+.practice-narrow{max-width:48rem}
+.practice-narrow p{margin-bottom:1rem}
+.practice-narrow a:not(.btn),footer a[href^="mailto:"]{text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:768px){
+  .hero-container{gap:1.75rem}
+  .hero-image-wrapper{order:0}
+  .hero-actions{margin-bottom:1.5rem}
+  .hero-text,.hero-subtitle{margin-bottom:1.25rem}
+  .header-actions{gap:.65rem}
+  .header-container .logo{min-width:0}
+}
