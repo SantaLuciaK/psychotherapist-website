@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/groups.html",
+      "destination": "/#booking",
+      "permanent": false
+    },
+    {
+      "source": "/groups",
+      "destination": "/#booking",
+      "permanent": false
+    }
+  ]
+}
