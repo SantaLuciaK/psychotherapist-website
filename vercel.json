@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/groups.html", "destination": "/#booking", "permanent": false },
+    { "source": "/groups", "destination": "/#booking", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/:path*", "headers": [{ "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] }
+  ]
+}
