@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="ru" href="https://www.kuryazova.de/">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/de/practice.css">
+  <link rel="stylesheet" href="/appointment.css">
 </head>
 <body>
   <header class="header" id="header">
@@ -35,7 +36,7 @@
           <h1 class="hero-title">Psychologische Beratung online und vor Ort</h1>
           <p class="hero-text">Wenn sich in Ihrer Beziehung, im Beruf oder nach einem Umzug vieles verändert, ist es manchmal schwer zu wissen, was als Nächstes dran ist. In der Beratung nehmen wir uns Zeit, Ihre Situation zu sortieren und herauszufinden, was Ihnen jetzt wichtig ist und was Sie verändern möchten.</p>
           <p class="hero-subtitle">Einzelberatung auf Deutsch und Russisch</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="https://t.me/SantaluciaK">Termin per Telegram anfragen</a></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="#appointment" data-booking-open>Termin anfragen</a></div>
         </div>
         <div class="hero-image-wrapper"><img class="hero-image" src="/assets/hero_girl_house.jpg" alt="Illustration: Eine Frau hält ein Haus in den Händen"></div>
       </div>
@@ -61,7 +62,7 @@
         <div class="section-header"><h2 class="section-title">So beginnen wir</h2><div class="section-divider"></div></div>
         <p>Beim ersten Gespräch lernen wir uns kennen und klären, was Sie sich von der Beratung wünschen. Termine finden online oder persönlich nach Vereinbarung statt.</p>
         <p><strong>Honorar:</strong> 80 € für 50 Minuten.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="https://t.me/SantaluciaK">Termin per Telegram anfragen</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#appointment" data-booking-open>Termin anfragen</a></div>
         <p>Für allgemeine Fragen: <a href="mailto:hello@kuryazova.de">hello@kuryazova.de</a>.</p>
       </div>
     </section>
@@ -72,5 +73,18 @@
     <p><a href="mailto:hello@kuryazova.de">hello@kuryazova.de</a> · <a href="/" lang="ru" hreflang="ru">Русский</a></p>
   </div></footer>
   <script src="/script.js?v=2.0"></script>
+  <dialog id="appointment" class="appointment-dialog" aria-labelledby="appointment-title">
+    <button class="appointment-close" type="button" data-booking-close aria-label="Formular schließen">×</button>
+    <h2 id="appointment-title">Termin anfragen</h2>
+    <form id="individual-appointment" method="post">
+      <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="254" required autofocus></label>
+      <label>Name (optional)<input name="name" autocomplete="name" maxlength="120"></label>
+      <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="appointment-note">Bitte geben Sie keine Gesundheitsdaten an. Hinweise finden Sie in der <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+      <button class="btn btn-primary" type="submit">Anfrage senden</button>
+    </form>
+    <p class="appointment-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="/appointment.js" defer></script>
 </body>
 </html>

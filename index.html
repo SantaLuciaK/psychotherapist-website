@@ -100,6 +100,7 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="/appointment.css">
 </head>
 <body>
   <!-- Header / Navigation -->
@@ -116,7 +117,7 @@
           <li class="nav-item"><a href="#about" class="nav-link">Обо мне</a></li>
           <li class="nav-item"><a href="#issues" class="nav-link">С чем работаю</a></li>
           <li class="nav-item"><a href="#crossroads" class="nav-link">Перекрёстки</a></li>
-          <li class="nav-item"><a href="#booking" class="nav-link">Запись</a></li>
+          <li class="nav-item"><a href="#appointment" data-booking-open class="nav-link">Запись</a></li>
         </ul>
       </nav>
 
@@ -142,7 +143,7 @@
             Более 20 лет я работала в сфере IT, а затем сменила профессию и пришла в психологическое консультирование. Я сама прошла через эмиграцию, смену карьеры и воспитание подростков в новой стране. Сегодня я работаю с эмигрантами, подростками, семьями и людьми, которые оказались на жизненном перекрёстке. Многие из дорог, по которым я сопровождаю клиентов, мне знакомы не только профессионально, но и лично.
           </p>
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary">Записаться на консультацию</a>
+            <a href="#appointment" data-booking-open class="btn btn-primary">Записаться на консультацию</a>
             <a href="#about" class="btn btn-secondary">Обо мне</a>
           </div>
           <div class="hero-stats">
@@ -486,7 +487,7 @@
           <div class="booking-action-col">
             <div class="info-block">
               <h3 class="info-block-title">Связаться со мной</h3>
-              <p class="info-block-desc">Для записи напишите в Telegram. По общим вопросам: <a href="mailto:hello@kuryazova.de">hello@kuryazova.de</a>.</p>
+              <p class="info-block-desc">Для записи заполните короткую форму. По общим вопросам: <a href="mailto:hello@kuryazova.de">hello@kuryazova.de</a>.</p>
               <ul class="contact-links-list">
                 <li>
                   <a href="https://t.me/SantaluciaK" target="_blank" rel="noopener noreferrer" class="contact-link-item">
@@ -508,7 +509,7 @@
                 </li>
               </ul>
               <div class="booking-cta-box" style="margin-top: 1.5rem;">
-                <a href="https://t.me/SantaluciaK" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                <a href="#appointment" data-booking-open class="btn btn-primary" style="width: 100%;">
                   Записаться на консультацию
                 </a>
               </div>
@@ -545,7 +546,7 @@
           <li><a href="#about">Обо мне</a></li>
           <li><a href="#issues">С чем работаю</a></li>
           <li><a href="#crossroads">Перекрёстки</a></li>
-          <li><a href="#booking">Запись</a></li>
+          <li><a href="#appointment" data-booking-open>Запись</a></li>
           <li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li>
         </ul>
       </div>
@@ -572,5 +573,18 @@
 
   <!-- Scripts -->
   <script src="script.js?v=2.0"></script>
+  <dialog id="appointment" class="appointment-dialog" aria-labelledby="appointment-title">
+    <button class="appointment-close" type="button" data-booking-close aria-label="Закрыть форму">×</button>
+    <h2 id="appointment-title">Записаться на консультацию</h2>
+    <form id="individual-appointment" method="post">
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required autofocus></label>
+      <label>Имя (необязательно)<input name="name" autocomplete="name" maxlength="120"></label>
+      <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="appointment-note">Не указывайте сведения о здоровье. Как я обрабатываю данные, описано в <a href="/ru/datenschutz" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
+      <button class="btn btn-primary" type="submit">Отправить заявку</button>
+    </form>
+    <p class="appointment-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="/appointment.js" defer></script>
 </body>
 </html>

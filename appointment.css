@@ -1,0 +1,16 @@
+.appointment-dialog{color:var(--text-main,#222);background:#fffaf6;border:1px solid #e6ddd8;border-radius:20px;box-shadow:0 12px 60px #261d2355;width:min(34rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:clamp(1.2rem,4vw,2.4rem);margin:auto;overflow:auto}
+.appointment-dialog::backdrop{background:#251a27a8}
+.appointment-dialog h2{padding-right:2rem;margin:0 0 1rem}
+.appointment-close{position:absolute;top:.7rem;right:.7rem;appearance:none;border:0;border-radius:.5rem;background:transparent;color:inherit;font:inherit;font-size:1.75rem;line-height:1;width:2.6rem;height:2.6rem;cursor:pointer}
+.appointment-dialog label{display:block;font-weight:600;margin:.8rem 0}
+.appointment-dialog input,.appointment-dialog select{display:block;width:100%;margin-top:.25rem;padding:.65rem .75rem;border:1px solid #817181;border-radius:.5rem;background:#fff;color:#261d23;font:inherit}
+.appointment-dialog a,.practice-narrow a:not(.btn),.legal-copy a,.booking-action-col a[href^="mailto:"]{text-decoration:underline;text-underline-offset:.15em}
+.appointment-note{font-size:.92rem;margin:1rem 0}
+.appointment-status:not(:empty){margin-top:1rem}
+.practice-narrow{max-width:48rem}
+.practice-narrow p{margin-bottom:1rem}
+.legal-copy{max-width:48rem;margin:3rem auto}
+.legal-copy p,.legal-copy h2{margin:.8rem 0}
+.booking-combined-grid>*{min-width:0}
+.booking-action-col a{overflow-wrap:anywhere}
+.appointment-dialog h2{line-height:1.2;font-size:clamp(1.25rem,4vw,1.8rem)}
