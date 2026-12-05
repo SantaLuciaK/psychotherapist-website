@@ -10,5 +10,23 @@
       "destination": "/#booking",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/impressum",
+      "destination": "/api/legal?doc=impressum&lang=de"
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "/api/legal?doc=datenschutz&lang=de"
+    },
+    {
+      "source": "/ru/impressum",
+      "destination": "/api/legal?doc=impressum&lang=ru"
+    },
+    {
+      "source": "/ru/datenschutz",
+      "destination": "/api/legal?doc=datenschutz&lang=ru"
+    }
   ]
 }
