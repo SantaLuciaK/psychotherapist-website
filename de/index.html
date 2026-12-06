@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="ru" href="https://www.kuryazova.de/">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/de/practice.css">
-  <link rel="stylesheet" href="/appointment.css">
+  <link rel="stylesheet" href="/appointment.css?v=2">
 </head>
 <body>
   <header class="header" id="header">
@@ -37,6 +37,7 @@
           <p class="hero-text">Wenn sich in Ihrer Beziehung, im Beruf oder nach einem Umzug vieles verändert, ist es manchmal schwer zu wissen, was als Nächstes dran ist. In der Beratung nehmen wir uns Zeit, Ihre Situation zu sortieren und herauszufinden, was Ihnen jetzt wichtig ist und was Sie verändern möchten.</p>
           <p class="hero-subtitle">Einzelberatung auf Deutsch und Russisch</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#appointment" data-booking-open>Termin anfragen</a></div>
+          <p class="booking-next">80 € für 50 Minuten. Hinterlassen Sie Ihre E-Mail-Adresse, damit wir einen Termin vereinbaren können.</p>
         </div>
         <div class="hero-image-wrapper"><img class="hero-image" src="/assets/hero_girl_house.webp" width="614" height="829" fetchpriority="high" alt="Illustration: Eine Frau hält ein Haus in den Händen"></div>
       </div>
@@ -64,6 +65,13 @@
         <p><strong>Honorar:</strong> 80 € für 50 Minuten.</p>
         <p>Bitte sagen Sie Ihren Termin spätestens 24 Stunden vorher ab.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#appointment" data-booking-open>Termin anfragen</a></div>
+        <p class="booking-next">Hinterlassen Sie Ihre E-Mail-Adresse, damit wir einen Termin vereinbaren können.</p>
+        <div class="booking-intro">
+          <h3>Kurzes Kennenlerngespräch</h3>
+          <p><strong>30 Minuten · 40 €</strong></p>
+          <p>Wenn Sie sich noch nicht sicher sind, ob meine Arbeitsweise zu Ihnen passt, können wir uns erst einmal kennenlernen und Ihr Anliegen besprechen. Sie entscheiden danach in Ruhe, ob Sie weitermachen möchten.</p>
+          <a class="btn btn-secondary" href="#appointment" data-booking-open="intro">Kennenlerngespräch anfragen</a>
+        </div>
         <p>Für allgemeine Fragen: <a href="mailto:hello@kuryazova.de">hello@kuryazova.de</a>.</p>
       </div>
     </section>
@@ -80,12 +88,18 @@
     <form id="individual-appointment" method="post">
       <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" maxlength="254" required autofocus></label>
       <label>Name (optional)<input name="name" autocomplete="name" maxlength="120"></label>
+      <label>Gesprächsformat
+        <select name="format">
+          <option value="standard">Einzelberatung · 50 Minuten · 80 €</option>
+          <option value="intro">Kennenlerngespräch · 30 Minuten · 40 €</option>
+        </select>
+      </label>
       <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="appointment-note">Bitte geben Sie keine Gesundheitsdaten an. Hinweise finden Sie in der <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
       <button class="btn btn-primary" type="submit">Anfrage senden</button>
     </form>
     <p class="appointment-status" role="status" aria-live="polite"></p>
   </dialog>
-  <script src="/appointment.js" defer></script>
+  <script src="/appointment.js?v=2" defer></script>
 </body>
 </html>

@@ -16,13 +16,20 @@
     preview: 'Режим предпросмотра: форма работает, письмо не отправлено.',
     error: 'Не удалось отправить заявку. Попробуйте ещё раз позже.'
   };
+  const format = form.elements.namedItem('format');
   let opener;
   function open(event) {
     if (event) {
       event.preventDefault();
       opener = event.currentTarget;
     }
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      if (!submit.disabled) {
+        if (format) format.value = opener?.dataset.bookingOpen === 'intro' ? 'intro' : 'standard';
+        status.textContent = '';
+      }
+      dialog.showModal();
+    }
   }
   document.querySelectorAll('[data-booking-open]').forEach(el => el.addEventListener('click', open));
   dialog.querySelector('[data-booking-close]').addEventListener('click', () => dialog.close());

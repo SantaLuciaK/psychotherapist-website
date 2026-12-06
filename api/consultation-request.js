@@ -2,17 +2,24 @@ const {createHmac} = require('node:crypto');
 const inbox = 'hello@kuryazova.de';
 const get = v => typeof v === 'string' ? v.trim() : '';
 
+const offers = {
+  standard: {ru:'Индивидуальная консультация: 50 минут, 80 €', de:'Einzelberatung: 50 Minuten, 80 €'},
+  intro: {ru:'Первая короткая встреча: 30 минут, 40 €', de:'Kennenlerngespräch: 30 Minuten, 40 €'}
+};
+
 const messages = {
   ru: {
     subject:'Заявка на консультацию получена',
     greeting: name => name ? 'Здравствуйте, ' + name + '!' : 'Здравствуйте!',
     body:'Я получила вашу заявку на индивидуальную консультацию. Напишу вам по этому адресу, чтобы согласовать время встречи. Пока время не забронировано.',
+    introBody:'Я получила вашу заявку на первую короткую встречу (30 минут, 40 €). Напишу вам по этому адресу, чтобы согласовать время встречи. Пока время не забронировано.',
     closing:'До связи,\nЛюся Курьязова'
   },
   de: {
     subject:'Ihre Anfrage zur Einzelberatung ist eingegangen',
     greeting: name => name ? 'Guten Tag, ' + name + '!' : 'Guten Tag!',
     body:'Ich habe Ihre Anfrage zur Einzelberatung erhalten. Ich melde mich per E-Mail, um einen Termin mit Ihnen zu vereinbaren. Ein Termin ist noch nicht gebucht.',
+    introBody:'Ich habe Ihre Anfrage für ein Kennenlerngespräch (30 Minuten, 40 €) erhalten. Ich melde mich per E-Mail, um einen Termin mit Ihnen zu vereinbaren. Ein Termin ist noch nicht gebucht.',
     closing:'Freundliche Grüße\nLudmila Kuryazova'
   }
 };
@@ -43,8 +50,9 @@ module.exports = async (req, res) => {
   const email=get(body.email).toLowerCase();
   const name=get(body.name);
   const language=get(body.language)||'ru';
+  const format=body.format ?? 'standard';
   const safeLine=s=>!/[\x00-\x1f\x7f]/.test(s);
-  if (!Object.hasOwn(messages,language) || (body.name!=null && typeof body.name!=='string') || name.length>120 || !safeLine(name)
+  if (typeof format!=='string' || !Object.hasOwn(offers,format) || !Object.hasOwn(messages,language) || (body.name!=null && typeof body.name!=='string') || name.length>120 || !safeLine(name)
       || email.length>254 || !safeLine(email) || !/^[^\s@<>(),;:"\\]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(email)) {
     return res.status(400).json({success:false});
   }
@@ -55,11 +63,11 @@ module.exports = async (req, res) => {
   const m=messages[language];
   const payload=[
     {from:FROM_EMAIL,to:[inbox],reply_to:email,subject:'Новая заявка на консультацию / Neue Beratungsanfrage',
-     text:['Имя / Name: '+(name||'—'),'Email: '+email,'Язык / Sprache: '+language].join('\n')},
-    {from:FROM_EMAIL,to:[email],reply_to:inbox,subject:m.subject,text:[m.greeting(name),m.body,m.closing].join('\n\n')}
+     text:['Имя / Name: '+(name||'—'),'Email: '+email,'Язык / Sprache: '+language,'Формат / Format: '+offers[format][language]].join('\n')},
+    {from:FROM_EMAIL,to:[email],reply_to:inbox,subject:m.subject,text:[m.greeting(name),format==='intro'?m.introBody:m.body,m.closing].join('\n\n')}
   ];
   const bucket=new Date().toISOString().slice(0,10);
-  const key='consultation-'+createHmac('sha256',RESEND_API_KEY).update(bucket+'\n'+email).digest('hex');
+  const key='consultation-'+createHmac('sha256',RESEND_API_KEY).update(bucket+'\n'+email+(format==='intro'?'\nintro':'')).digest('hex');
   try {
     const reply=await fetch('https://api.resend.com/emails/batch',{
       method:'POST',

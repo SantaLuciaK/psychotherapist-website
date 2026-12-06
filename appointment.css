@@ -14,3 +14,8 @@
 .booking-combined-grid>*{min-width:0}
 .booking-action-col a{overflow-wrap:anywhere}
 .appointment-dialog h2{line-height:1.2;font-size:clamp(1.25rem,4vw,1.8rem)}
+
+.booking-next{margin:.75rem 0 1rem;line-height:1.55}
+.booking-intro{margin:1.5rem 0;padding:1.1rem 0 0;border-top:1px solid #dcd0d9}
+.booking-intro p{margin:.45rem 0 .85rem;line-height:1.55}
+.booking-intro .btn{white-space:normal;max-width:100%;text-align:center}

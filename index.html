@@ -102,7 +102,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/appointment.css">
+  <link rel="stylesheet" href="/appointment.css?v=2">
 </head>
 <body>
   <!-- Header / Navigation -->
@@ -147,6 +147,7 @@
             <a href="#appointment" data-booking-open class="btn btn-primary">Записаться на консультацию</a>
             <a href="#about" class="btn btn-secondary">Обо мне</a>
           </div>
+          <p class="booking-next">80 € за 50 минут. Оставьте email, и я напишу, чтобы согласовать время.</p>
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-num">12+ лет</span>
@@ -410,6 +411,13 @@
                 <a href="#appointment" data-booking-open class="btn btn-primary" style="width: 100%;">
                   Записаться на консультацию
                 </a>
+                <p class="booking-next">Оставьте email, и я напишу, чтобы согласовать время.</p>
+              </div>
+              <div class="booking-intro">
+                <h3>Первая короткая встреча</h3>
+                <p><strong>30 минут · 40 €</strong></p>
+                <p>Если вы пока не уверены, подходит ли вам мой формат работы, можем сначала познакомиться и обсудить, с чем вы пришли. Продолжать необязательно.</p>
+                <a href="#appointment" data-booking-open="intro" class="btn btn-secondary">Запросить короткую встречу</a>
               </div>
             </div>
           </div>
@@ -476,12 +484,18 @@
     <form id="individual-appointment" method="post">
       <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required autofocus></label>
       <label>Имя (необязательно)<input name="name" autocomplete="name" maxlength="120"></label>
+      <label>Формат встречи
+        <select name="format">
+          <option value="standard">Консультация · 50 минут · 80 €</option>
+          <option value="intro">Первая короткая встреча · 30 минут · 40 €</option>
+        </select>
+      </label>
       <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="appointment-note">Не указывайте сведения о здоровье. Как я обрабатываю данные, описано в <a href="/ru/datenschutz" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
       <button class="btn btn-primary" type="submit">Отправить заявку</button>
     </form>
     <p class="appointment-status" role="status" aria-live="polite"></p>
   </dialog>
-  <script src="/appointment.js" defer></script>
+  <script src="/appointment.js?v=2" defer></script>
 </body>
 </html>
