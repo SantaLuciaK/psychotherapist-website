@@ -67,18 +67,16 @@ module.exports = async (req, res) => {
     {from:FROM_EMAIL,to:[email],reply_to:inbox,subject:m.subject,text:[m.greeting(name),format==='intro'?m.introBody:m.body,m.closing].join('\n\n')}
   ];
   const bucket=new Date().toISOString().slice(0,10);
-  const key='consultation-'+createHmac('sha256',RESEND_API_KEY).update(bucket+'\n'+email+(format==='intro'?'\nintro':'')).digest('hex');
+  // Identical retries share a key; a changed outgoing batch gets its own key.
+  const requestBody=JSON.stringify(payload);
+  const key='consultation-'+createHmac('sha256',RESEND_API_KEY).update(bucket+'\n'+requestBody).digest('hex');
   try {
     const reply=await fetch('https://api.resend.com/emails/batch',{
       method:'POST',
       headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
-      signal:AbortSignal.timeout(8000),body:JSON.stringify(payload)
+      signal:AbortSignal.timeout(8000),body:requestBody
     });
     if(reply.ok) return res.status(200).json({success:true});
-    if(reply.status===409){
-      const error=await reply.json().catch(()=>({}));
-      if(error.name==='invalid_idempotent_request')return res.status(200).json({success:true});
-    }
     console.error('Appointment email provider status:',reply.status);
   } catch {
     console.error('Appointment email provider unavailable');
